@@ -1,12 +1,13 @@
 package main.java.com;
 
 public class Student {
+    private static long nextId = 1;
     private final Long id;
     private final String name;
     private int score;
 
-    public Student(Long id, String name, int score) {
-        this.id = id;
+    public Student(String name, int score) {
+        this.id = nextId++;
         this.name = name;
         this.score = score;
     }
