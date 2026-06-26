@@ -1,5 +1,6 @@
 package main.java.com;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
 
@@ -15,13 +16,10 @@ public class Main {
         // 학생 등록
         Classroom classroom = new Classroom();
 
-        Student student1 = new Student("김하나", 87);
-        Student student2 = new Student("이도윤", 92);
-        Student student3 = new Student("박서준", 58);
-
-        classroom.addStudent(student1);
-        classroom.addStudent(student2);
-        classroom.addStudent(student3);
+        classroom.addStudent(new Student("김하나", 87));
+        classroom.addStudent(new Student("이도윤", 92));
+        classroom.addStudent(new Student("박서준", 58));
+        classroom.addStudent(new Student("정다은", 75));
 
         System.out.println("==전체 학생 출력==");
         System.out.println(classroom.getStudents());
@@ -33,7 +31,6 @@ public class Main {
 
         if (student.isEmpty()) {
             System.out.println("조회된 학생이 없습니다.");
-            scanner.close();
             return;
         }
 
@@ -41,6 +38,18 @@ public class Main {
         System.out.print("점수를 입력하세요: ");
         int score = scanner.nextInt();
         student.get().updateScore(score);
+
+        // 이름 검색
+        scanner.nextLine();
+        System.out.print("검색어를 입력하세요: ");
+        String word = scanner.nextLine();
+
+        List<Student> students = classroom.searchByName(word);
+        if (students.isEmpty()) {
+            System.out.println("조회된 학생이 없습니다.");
+            return;
+        }
+        System.out.println(students);
         scanner.close();
 
         // 목록 조회

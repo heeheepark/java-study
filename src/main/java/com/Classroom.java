@@ -29,6 +29,6 @@ public class Classroom {
     }
 
     public List<Student> searchByName(String word) {
-        return students.stream().filter(s -> s.getName().equals(word)).toList();
+        return students.stream().filter(s -> s.getName().contains(word)).toList();
     }
 }
