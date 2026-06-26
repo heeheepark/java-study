@@ -1,8 +1,8 @@
 package main.java.com;
 
 public class Student {
-    private static long nextId = 1;
-    private final Long id;
+    private static int nextId = 1;
+    private final int id;
     private final String name;
     private int score;
 
@@ -12,7 +12,7 @@ public class Student {
         this.score = score;
     }
 
-    public Long getId() {
+    public int getId() {
         return id;
     }
 
@@ -42,10 +42,6 @@ public class Student {
 
     @Override
     public String toString() {
-        return "Student{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", score=" + score +
-                '}';
+        return id + " " + name + " " + score + "점";
     }
 }

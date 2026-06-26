@@ -16,8 +16,8 @@ public class Classroom {
         return students;
     }
 
-    public Optional<Student> findById(Long id) {
-        return students.stream().filter(s -> s.getId().equals(id)).findFirst();
+    public Optional<Student> findById(int id) {
+        return students.stream().filter(s -> s.getId() == id).findFirst();
     }
 
     public List<Student> getPassedStudents() {
